@@ -43,6 +43,7 @@ class ButtonTest extends TestCase
           'TextHAlign' => 'center',
           'TextOpacity' => 50,
           'TextSize' => 'small',
+          'Silent' => false,
         ], $btn->toApiArray(), "Equal Button constructor", 0.0, 1,true);
     }
 }

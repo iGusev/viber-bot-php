@@ -32,7 +32,7 @@ class Client
     /**
      * Http network client
      *
-     * @var \GuzzleHttp\Client
+     * @var \GuzzleHttp\ClientInterface
      */
     protected $http;
 
