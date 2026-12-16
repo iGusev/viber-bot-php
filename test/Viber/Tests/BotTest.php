@@ -13,11 +13,9 @@ require_once(__DIR__.'/Functions.php');
  */
 class BotTest extends TestCase
 {
-    /**
-     * @expectedException \RuntimeException
-     */
     public function testNoOptions()
     {
+        $this->expectException(\RuntimeException::class);
         new Bot([]);
     }
 
@@ -62,37 +60,30 @@ class BotTest extends TestCase
         $this->assertEquals(0, $totalCalls);
     }
 
-    /**
-     * @expectedException \RuntimeException
-     * @expectedExceptionMessageRegExp |.*header not found.*|
-     */
     public function testRunNoHeader()
     {
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('|.*header not found.*|');
         $bot = new Bot(['token' => '-']);
         $bot->run();
     }
 
-    /**
-     * @expectedException \RuntimeException
-     * @expectedExceptionMessageRegExp |.*Event.*|
-     */
     public function testRunInvalidParams()
     {
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('|.*Event.*|');
         $bot = new Bot(['token' => '-']);
         $bot->run('some arg');
     }
 
-    /**
-     * @expectedException \RuntimeException
-     * @expectedExceptionMessageRegExp |Invalid signature.*|
-     */
     public function testInvalidSignature()
     {
-        $stub = $this->getMock(
-            Bot::class,
-            ['getInputBody', 'getSignHeaderValue'],
-            [['token' => '-']]
-        );
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('|Invalid signature.*|');
+        $stub = $this->getMockBuilder(Bot::class)
+            ->onlyMethods(['getInputBody', 'getSignHeaderValue'])
+            ->setConstructorArgs([['token' => '-']])
+            ->getMock();
 
         $stub->method('getInputBody')
             ->willReturn('1');
@@ -102,17 +93,14 @@ class BotTest extends TestCase
         $stub->run();
     }
 
-    /**
-     * @expectedException \RuntimeException
-     * @expectedExceptionMessageRegExp |Invalid json.*|
-     */
     public function testInvalidBody()
     {
-        $stub = $this->getMock(
-            Bot::class,
-            ['getInputBody', 'getSignHeaderValue'],
-            [['token' => '-']]
-        );
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('|Invalid json.*|');
+        $stub = $this->getMockBuilder(Bot::class)
+            ->onlyMethods(['getInputBody', 'getSignHeaderValue'])
+            ->setConstructorArgs([['token' => '-']])
+            ->getMock();
 
         $inputBody = '1'; // valid json
 
@@ -127,17 +115,14 @@ class BotTest extends TestCase
         $stub->run();
     }
 
-    /**
-     * @expectedException \RuntimeException
-     * @expectedExceptionMessageRegExp |Invalid json.*|
-     */
     public function testInvalidJsonBody()
     {
-        $stub = $this->getMock(
-            Bot::class,
-            ['getInputBody', 'getSignHeaderValue'],
-            [['token' => '-']]
-        );
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('|Invalid json.*|');
+        $stub = $this->getMockBuilder(Bot::class)
+            ->onlyMethods(['getInputBody', 'getSignHeaderValue'])
+            ->setConstructorArgs([['token' => '-']])
+            ->getMock();
 
         $inputBody = '}{'; // invalid json
 
@@ -151,17 +136,14 @@ class BotTest extends TestCase
         $stub->run();
     }
 
-    /**
-     * @expectedException \RuntimeException
-     * @expectedExceptionMessageRegExp |Invalid json.*|
-     */
     public function testEmptyJsonBody()
     {
-        $stub = $this->getMock(
-            Bot::class,
-            ['getInputBody', 'getSignHeaderValue'],
-            [['token' => '-']]
-        );
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('|Invalid json.*|');
+        $stub = $this->getMockBuilder(Bot::class)
+            ->onlyMethods(['getInputBody', 'getSignHeaderValue'])
+            ->setConstructorArgs([['token' => '-']])
+            ->getMock();
 
         $inputBody = '{}'; // empty object
 
@@ -175,16 +157,13 @@ class BotTest extends TestCase
         $stub->run();
     }
 
-    /**
-     * @expectedException \Viber\Api\Exception\ApiException
-     */
     public function testUnknowJsonBody()
     {
-        $stub = $this->getMock(
-            Bot::class,
-            ['getInputBody', 'getSignHeaderValue'],
-            [['token' => '-']]
-        );
+        $this->expectException(\Viber\Api\Exception\ApiException::class);
+        $stub = $this->getMockBuilder(Bot::class)
+            ->onlyMethods(['getInputBody', 'getSignHeaderValue'])
+            ->setConstructorArgs([['token' => '-']])
+            ->getMock();
 
         $inputBody = '{"event": "-"}'; // unknow event
 

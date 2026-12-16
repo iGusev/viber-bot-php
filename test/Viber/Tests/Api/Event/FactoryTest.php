@@ -11,21 +11,17 @@ use Viber\Api\Event\Type;
  */
 class FactoryTest extends TestCase
 {
-    /**
-     * @expectedException \Viber\Api\Exception\ApiException
-     * @expectedExceptionMessageRegExp |Unknow.*|
-     */
     public function testUnknowEvent()
     {
+        $this->expectException(\Viber\Api\Exception\ApiException::class);
+        $this->expectExceptionMessageMatches('|Unknow.*|');
         Factory::makeFromApi([]);
     }
 
-    /**
-     * @expectedException \Viber\Api\Exception\ApiException
-     * @expectedExceptionMessageRegExp |Unknow.*|
-     */
     public function testUnknowEventName()
     {
+        $this->expectException(\Viber\Api\Exception\ApiException::class);
+        $this->expectExceptionMessageMatches('|Unknow.*|');
         Factory::makeFromApi([
             'event' => '8)'
         ]);

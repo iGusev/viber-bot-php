@@ -11,11 +11,9 @@ use Viber\Api\Message\Type;
  */
 class FactoryTest extends TestCase
 {
-    /**
-     * @expectedException \Viber\Api\Exception\ApiException
-     */
     public function testUnknowType()
     {
+        $this->expectException(\Viber\Api\Exception\ApiException::class);
         Factory::makeFromApi(['type' => '-']);
     }
 

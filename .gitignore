@@ -6,3 +6,5 @@ composer.lock
 .DS_STORE
 /examples/config.php
 .php_cs.cache
+.phpunit.cache/
+.phpunit.result.cache

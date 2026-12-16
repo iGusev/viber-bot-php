@@ -15,11 +15,18 @@ class SenderTest extends TestCase
         $properties = [
             'id' => '1',
             'name' => '2',
+            'language' => null,
+            'country' => null,
+            'api_version' => null,
             'avatar' => '3'
         ];
         $sender = new Sender($properties);
         $this->assertEquals($properties, $sender->toArray());
-        $this->assertEquals($properties, $sender->toApiArray());
+        $this->assertEquals([
+            'id' => '1',
+            'name' => '2',
+            'avatar' => '3'
+        ], $sender->toApiArray());
     }
 
     public function testNullValues()

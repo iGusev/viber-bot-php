@@ -2,6 +2,7 @@
 
 namespace Viber\Api;
 
+use Psr\Http\Message\ResponseInterface;
 use Viber\Api\Exception\ApiException;
 
 /**
@@ -21,11 +22,11 @@ class Response
     /**
      * Create api response from http-response
      *
-     * @param  \GuzzleHttp\Psr7\Response $response network response
+     * @param  ResponseInterface $response network response
      * @return \Viber\Api\Response
      * @throws \Viber\Api\Exception\ApiException
      */
-    public static function create(\GuzzleHttp\Psr7\Response $response)
+    public static function create(ResponseInterface $response)
     {
         // - validate body
         $data = json_decode($response->getBody(), true, 512, JSON_BIGINT_AS_STRING);
